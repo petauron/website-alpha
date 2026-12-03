@@ -11,6 +11,7 @@ const projectSchema = z.object({
   featured: z.boolean().default(false),
   order: z.number().int().nonnegative(),
   repository: z.url().optional(),
+  installationGuide: z.url().optional(),
   technologies: z.array(z.string()).default([]),
   publishedAt: z.coerce.date(),
 });

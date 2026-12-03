@@ -6,6 +6,9 @@ export default defineConfig({
   site: "https://petauron.com",
   output: "static",
   trailingSlash: "never",
+  markdown: {
+    syntaxHighlight: false,
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
