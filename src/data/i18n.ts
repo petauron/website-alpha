@@ -41,7 +41,8 @@ export const translations = {
       heroProofTitle: "Petauron builds in the open.",
       heroProofCopy:
         "Substantial code across every project is written and reviewed with AI capabilities.",
-      exploreProjects: "Explore Vastora",
+      exploreProjectPrefix: "Explore ",
+      exploreProjects: "Explore products",
       viewOnGithub: "View on GitHub",
       inDevelopment: "In development",
       projectDetails: "Product details",
@@ -81,6 +82,11 @@ export const translations = {
       stable: "Stable",
       archived: "Archived",
     },
+    project: {
+      installationGuide: "Installation guide",
+      githubRepository: "GitHub repository",
+      technologies: "Technologies",
+    },
   },
   zh: {
     description:
@@ -109,7 +115,8 @@ export const translations = {
       heroCopy: "我们构建并分享实用软件，AI 参与整个开发过程。",
       heroProofTitle: "Petauron 坚持开放构建。",
       heroProofCopy: "组织内每个项目的大量代码均由 AI 能力参与编写和审查。",
-      exploreProjects: "了解 Vastora",
+      exploreProjectPrefix: "了解 ",
+      exploreProjects: "浏览产品",
       viewOnGithub: "在 GitHub 查看",
       inDevelopment: "开发中",
       projectDetails: "产品详情",
@@ -136,6 +143,11 @@ export const translations = {
       preview: "预览",
       stable: "稳定",
       archived: "已归档",
+    },
+    project: {
+      installationGuide: "安装指南",
+      githubRepository: "GitHub 仓库",
+      technologies: "技术",
     },
   },
 } as const;

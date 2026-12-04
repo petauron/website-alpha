@@ -16,7 +16,7 @@ const latest = updates[0];
 ---
 
 <BaseLayout locale="zh">
-  <Hero locale="zh" />
+  <Hero featuredProject={featured} locale="zh" />
   {featured && <FeaturedProject locale="zh" project={featured} />}
   <Principles
     latestHref={latest ? `/zh/updates/${latest.id}` : undefined}

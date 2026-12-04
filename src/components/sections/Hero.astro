@@ -1,14 +1,22 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import Button from "../ui/Button.astro";
-import { translations, type Locale } from "../../data/i18n";
+import { localizePath, translations, type Locale } from "../../data/i18n";
 import { site } from "../../data/site";
 
 interface Props {
   locale?: Locale;
+  featuredProject?: CollectionEntry<"projects" | "projectsZh">;
 }
 
-const { locale = "en" } = Astro.props;
+const { locale = "en", featuredProject } = Astro.props;
 const text = translations[locale].home;
+const primaryHref = featuredProject
+  ? localizePath(`/projects/${featuredProject.id}`, locale)
+  : localizePath("/projects", locale);
+const primaryLabel = featuredProject
+  ? `${text.exploreProjectPrefix}${featuredProject.data.title}`
+  : text.exploreProjects;
 ---
 
 <section class="hero">
@@ -34,9 +42,7 @@ const text = translations[locale].home;
         <p><strong>{text.heroProofTitle}</strong><span>{text.heroProofCopy}</span></p>
       </div>
       <div class="hero__actions">
-        <Button href={locale === "zh" ? "/zh/projects" : "/projects"}
-          >{text.exploreProjects}</Button
-        >
+        <Button href={primaryHref}>{primaryLabel}</Button>
         <Button external href={site.organization} variant="secondary"
           >{text.viewOnGithub}</Button
         >

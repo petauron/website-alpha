@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import Button from "../../../components/ui/Button.astro";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { translations } from "../../../data/i18n";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projectsZh");
@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const status = project.data.status && translations.zh.status[project.data.status];
+const projectText = translations.zh.project;
+const hasActions = Boolean(project.data.installationGuide || project.data.repository);
 ---
 
 <BaseLayout description={project.data.description} locale="zh" title={project.data.title}>
@@ -24,11 +26,22 @@ const status = project.data.status && translations.zh.status[project.data.status
       }<h1 class="page-hero__title">
         {project.data.title}
       </h1><p class="page-hero__copy">{project.data.description}</p>{
-        project.data.repository && (
+        hasActions && (
           <div class="project-hero__action">
-            <Button external href={project.data.repository}>
-              GitHub 仓库
-            </Button>
+            {project.data.installationGuide && (
+              <Button external href={project.data.installationGuide}>
+                {projectText.installationGuide}
+              </Button>
+            )}
+            {project.data.repository && (
+              <Button
+                external
+                href={project.data.repository}
+                variant={project.data.installationGuide ? "secondary" : "primary"}
+              >
+                {projectText.githubRepository}
+              </Button>
+            )}
           </div>
         )
       }
@@ -40,7 +53,7 @@ const status = project.data.status && translations.zh.status[project.data.status
         project.data.technologies.length > 0 && (
           <aside>
             <>
-              <span>技术</span>
+              <span>{projectText.technologies}</span>
               <ul>
                 {project.data.technologies.map((technology) => (
                   <li>{technology}</li>
@@ -59,6 +72,9 @@ const status = project.data.status && translations.zh.status[project.data.status
     margin-top: 1.25rem;
   }
   .project-hero__action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 2.2rem;
   }
   .project-body {
@@ -94,6 +110,15 @@ const status = project.data.status && translations.zh.status[project.data.status
     .project-body {
       grid-template-columns: 1fr;
       gap: 2.5rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .project-hero__action {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project-hero__action :global(.button) {
+      width: 100%;
     }
   }
 </style>
